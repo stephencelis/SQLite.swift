@@ -146,26 +146,26 @@ extension ExpressionType where UnderlyingType == Data {
 
     /// Builds an expression representing the `randomblob` function.
     ///
-    ///     Expression<Int>.random(16)
+    ///     Expression<Data>.random(16)
     ///     // randomblob(16)
     ///
     /// - Parameter length: Length in bytes.
     ///
     /// - Returns: An expression calling the `randomblob` function.
     public static func random(_ length: Int) -> Expression<UnderlyingType> {
-        Function.randomblob.wrap([])
+        Function.randomblob.wrap([length])
     }
 
     /// Builds an expression representing the `zeroblob` function.
     ///
-    ///     Expression<Int>.allZeros(16)
+    ///     Expression<Data>.allZeros(16)
     ///     // zeroblob(16)
     ///
     /// - Parameter length: Length in bytes.
     ///
     /// - Returns: An expression calling the `zeroblob` function.
     public static func allZeros(_ length: Int) -> Expression<UnderlyingType> {
-        Function.zeroblob.wrap([])
+        Function.zeroblob.wrap([length])
     }
 
     /// Builds a copy of the expression wrapped with the `length` function.

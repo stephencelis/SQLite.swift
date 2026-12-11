@@ -16,6 +16,14 @@ class CoreFunctionsTests: XCTestCase {
         assertSQL("random()", SQLite.Expression<Int>.random())
     }
 
+    func test_randomblob_generatesExpressionWithRandomblobFunction() {
+        assertSQL("randomblob(16)", SQLite.Expression<Data>.random(16))
+    }
+
+    func test_zeroblob_generatesExpressionWithZeroblobFunction() {
+        assertSQL("zeroblob(16)", SQLite.Expression<Data>.allZeros(16))
+    }
+
     func test_length_wrapsStringExpressionWithLengthFunction() {
         assertSQL("length(\"string\")", string.length)
         assertSQL("length(\"stringOptional\")", stringOptional.length)
